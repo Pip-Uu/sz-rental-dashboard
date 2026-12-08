@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>福田·中洲湾商圈在租房源数据看板</title>
+  <style>
+    :root {
+      --ink:#292c30; --ink-2:#4c5056; --muted:#85898f;
+      --line:#e3e5e8; --line-2:#eceef0; --paper:#fff; --bg:#f4f5f7;
+      --accent:#ed9562; --accent-strong:#d97745; --accent-soft:#fff4ec;
+      --success:#4f8659; --success-soft:#f1f8f2;
+      --danger:#c34f43; --danger-soft:#fff2f0;
+      --shadow:0 8px 28px rgba(44,48,54,.06);
+    }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { min-height:100%; margin:0; }
+    body {
+      background:var(--bg); color:var(--ink);
+      font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    }
+    .moma-page { width:min(920px,calc(100% - 56px)); margin:0 auto; padding:28px 0 80px; }
+    .moma-hero {
+      position:relative; overflow:hidden; margin-bottom:17px; padding:28px 30px;
+      border:1px solid #eadfd8; border-radius:16px;
+      background:linear-gradient(135deg,#fff 0%,#fffaf6 58%,#fff1e7 100%);
+      box-shadow:var(--shadow);
+    }
+    .moma-hero::after {
+      content:""; position:absolute; width:190px; height:190px; right:-58px; top:-108px;
+      border:28px solid rgba(237,149,98,.08); border-radius:50%; pointer-events:none;
+    }
+    .moma-hero h1 { position:relative; margin:0 0 8px; font-size:28px; line-height:1.25; letter-spacing:-.025em; }
+    .moma-subtitle { position:relative; margin:0; color:var(--muted); }
+    .moma-panel {
+      margin-top:17px; padding:25px 28px 28px; border:1px solid var(--line);
+      border-radius:14px; background:var(--paper); box-shadow:0 4px 18px rgba(45,48,53,.035);
+    }
+    .moma-panel h2 { display:flex; align-items:center; gap:10px; margin:0 0 19px; font-size:19px; }
+    .moma-panel h2::before { content:""; width:4px; height:19px; border-radius:9px; background:linear-gradient(var(--accent),var(--accent-strong)); }
+    .moma-table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { padding:11px 13px; border-bottom:1px solid var(--line-2); text-align:left; vertical-align:top; }
+    th { background:#fafafa; color:#73777d; font-size:12px; font-weight:650; white-space:nowrap; }
+    tbody tr:last-child td { border-bottom:0; }
+    a { color:var(--accent-strong); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .metric-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:4px; }
+    .metric-box { flex:1; min-width:150px; border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:#fff; }
+    .metric-box .val { font-size:26px; font-weight:800; letter-spacing:-.02em; }
+    .metric-box .label { color:var(--muted); font-size:12px; margin-top:2px; }
+    .metric-box.hero-metric { border-color:#eadfd8; background:linear-gradient(135deg,#fff,#fff4ec); }
+    .metric-box.hero-metric .val { color:var(--accent-strong); }
+    .note { background:var(--accent-soft); border-left:3px solid var(--accent); padding:12px 15px; border-radius:0 9px 9px 0; font-size:13px; color:var(--ink-2); }
+    .pill { display:inline-block; padding:1px 9px; border-radius:99px; font-size:11.5px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+    .pill.ok { border-color:#cfe3d3; background:var(--success-soft); color:var(--success); }
+    .pill.warn { border-color:#f0d3c9; background:var(--danger-soft); color:var(--danger); }
+    .num-strong { font-weight:750; }
+    ul.plain { margin:0; padding-left:18px; }
+    ul.plain li { margin:7px 0; }
+    .gen-state { padding:36px 16px; color:var(--muted); text-align:center; }
+    .moma-footer { margin-top:22px; color:var(--muted); font-size:12px; text-align:center; }
+    @media (max-width:680px) {
+      .moma-page { width:min(100% - 24px,920px); padding-top:12px; }
+      .moma-hero,.moma-panel { padding:20px 18px; }
+      .moma-hero h1 { font-size:23px; }
+      .metric-box { min-width:calc(50% - 6px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="moma-page">
+    <div class="moma-hero">
+      <h1>福田 · 中洲湾商圈在租房源数据</h1>
+      <p class="moma-subtitle">58同城挂牌口径 · 2026年12月第一周快照 · 商圈边界按中洲湾 C Future City 综合体周边住宅盘</p>
+    </div>
+    <div class="metric-row">
+      <div class="metric-box hero-metric"><div class="val">约 780 套</div><div class="label">商圈在租总数（下限口径）</div></div>
+      <div class="metric-box"><div class="val">约 720 套</div><div class="label">主力盘 · 华府三期（快照区间 714~740）</div></div>
+      <div class="metric-box"><div class="val">5 盘</div><div class="label">纳入统计的住宅小区</div></div>
+    </div>
+
+    <section class="moma-panel">
+      <h2>分盘明细</h2>
+      <div class="moma-table-wrap">
+        <table>
+          <thead>
+            <tr><th>小区</th><th>在租套数</th><th>总户数</th><th>数据源</th><th>备注</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-strong">中洲滨海华府三期</td>
+              <td><span class="num-strong">约 720 套</span><br><span class="pill">快照区间 714~740</span></td>
+              <td>2,685 户<br><span class="pill">安居客小区页</span></td>
+              <td>58同城<br>12-01~12-06</td>
+              <td>商圈绝对主力；挂牌率约27%，2022年起分批交付、集中出租期特征明显</td>
+            </tr>
+            <tr>
+              <td class="num-strong">中洲滨海华府一期（商住楼/公寓）</td>
+              <td><span class="num-strong">31~34 套</span></td>
+              <td>941 户<br><span class="pill">贝壳小区页</span></td>
+              <td>58同城<br>12-01~12-02</td>
+              <td>椰树路，B栋公寓 35~60㎡ 小户型为主；贝壳显示同一小区整体941户（含纯住宅栋）</td>
+            </tr>
+            <tr>
+              <td class="num-strong">中洲滨海华府四期</td>
+              <td><span class="num-strong">23~24 套</span></td>
+              <td>1,356 户（规划）<br><span class="pill">保障房240+回迁1,116</span></td>
+              <td>58同城<br>12-02~12-04</td>
+              <td>上沙商业大街；主体工程2026年收尾阶段，部分楼栋已交付入住</td>
+            </tr>
+            <tr>
+              <td class="num-strong">中洲湾·迎海二期</td>
+              <td><span class="pill warn">暂无在租</span></td>
+              <td>454 户<br><span class="pill">房天下小区页</span></td>
+              <td>安居客</td>
+              <td>2024年3月入市，2025年交付；二手挂牌仅15套，业主以自住为主，租赁盘源少属正常</td>
+            </tr>
+            <tr>
+              <td class="num-strong">中洲滨海华府一期（纯住宅 ACD 栋）</td>
+              <td><span class="pill warn">无公开计数</span></td>
+              <td>含于941户口径</td>
+              <td>安居客零散房源</td>
+              <td>仅有单套挂牌可见，估计数十套量级，未计入合计</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:14px">合计口径：约 <b>780 套</b>（= 三期约720 + 一期商住楼34 + 四期24）；若一期纯住宅按数十套估算补入，上限约 <b>820 套</b>。中洲滨海商业中心为纯写字楼，不计入住宅租赁统计。</div>
+    </section>
+
+    <section class="moma-panel">
+      <h2>贝壳/链家授权核验入口</h2>
+      <p style="margin:0 0 14px;color:var(--ink-2)">你有贝壳资管权限，以下入口登录后可直接看到各小区在租挂牌，用于交叉核对 58 同门口径。点小区名进入贝壳小区页，页内「租房」Tab 即为贝壳口径在租列表。</p>
+      <div class="moma-table-wrap">
+        <table>
+          <thead>
+            <tr><th>小区</th><th>入口</th><th>用途</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-strong">中洲滨海华府一期（含商住楼）</td>
+              <td><a href="https://sz.ke.com/xiaoqu/24000000104016/" target="_blank" rel="noopener">贝壳小区页 · 中洲滨海华府一期</a></td>
+              <td>941户 / 4栋；核一期整体在租口径（商住楼34套待核）</td>
+            </tr>
+            <tr>
+              <td class="num-strong">中洲滨海华府二期（迎海）</td>
+              <td><a href="https://m.lianjia.com/sz/xiaoqu/24000000123831/" target="_blank" rel="noopener">链家小区页 · 中洲滨海华府二期</a></td>
+              <td>454户 / 6栋；核二期（迎海）在租口径</td>
+            </tr>
+            <tr>
+              <td class="num-strong">三期 · 小区租房列表</td>
+              <td><a href="https://sz.zu.fang.com/chuzu/1_52778563_-1.htm" target="_blank" rel="noopener">房天下 · 中洲滨海华府二期租房列表</a></td>
+              <td>房天下小区租房列表，作第四平台旁证</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:14px">提示：贝壳小区页未登录时只展示部分房源，登录你的资管账号后计数才完整；三期在贝壳站内归在「中洲滨海华府一期」同一小区簇，页内房源列表会分栋显示，核对时以地址门牌区分期数；链家直连有验证码拦截，登录 App 内搜索最稳。</div>
+    </section>
+
+    <section class="moma-panel">
+      <h2>数据来源与口径限制</h2>
+      <ul class="plain">
+        <li><b>主口径 · 58同城</b>（sz.58.com）小区页「在租 X 套」徽标，快照日期 2026-12-01 ~ 12-06。三期是两千余户大盘，平台计数最活跃，因此作为主口径。</li>
+        <li><b>补充口径 · 安居客</b>（sz.zu.anjuke.com）小区页，迎海二期「暂无在租房源」、三期户数（2,685户）即来自安居客。</li>
+        <li><b>户数底档 · 贝壳/房天下小区页</b>：一期941户（贝壳）、二期454户（房天下）、四期规划1,356户（公开规划资料），用于挂牌率测算。</li>
+        <li><b>贝壳/链家在租计数</b>：未登录状态有登录墙/验证码拦截，外部无法直接取数，故未纳入本次合计；已留授权核验入口，登录资管账号后可交叉核对。</li>
+      </ul>
+      <div class="moma-table-wrap" style="margin-top:6px">
+        <table>
+          <thead>
+            <tr><th>用数注意</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num-strong">挂牌数 ≠ 真实空置存量</td><td>中介平台挂牌口径，同一套房可能多平台重复挂、也有已成交未下架的房源。</td></tr>
+            <tr><td class="num-strong">数字随快照日期波动</td><td>三期在 714~740 之间浮动是平台更新节奏，不是市场剧烈变化，对外表述建议用「约720」。</td></tr>
+            <tr><td class="num-strong">挂牌率参考</td><td>三期约720套/2,685户 ≈ 27%——次新大盘集中出租期的正常水平；二期仅454户且业主自住为主，在租接近0不异常。</td></tr>
+            <tr><td class="num-strong">商圈边界定义</td><td>本次按中洲湾 C Future City 综合体周边住宅盘划定（上沙/下沙，7号线上沙站+9号线下沙站）；若需求方口径含上沙村/下沙村城中村，总量不是一个量级，需先对齐边界。</td></tr>
+            <tr><td class="num-strong">对外表述建议</td><td>「约780套（58同城挂牌口径，12月初）」——有来源、有边界、不冒进。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <div class="moma-footer">数据整理于 2026-12-08 · 小Mo</div>
+  </main>
+</body>
+</html>
